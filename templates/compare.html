@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Comparison</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: linear-gradient(to right, #667eea, #764ba2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+
+        h2 {
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            width: 300px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .winner {
+            border: 3px solid green;
+        }
+
+        .score {
+            font-size: 22px;
+            color: green;
+            text-align: center;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .badge {
+            text-align: center;
+            color: white;
+            background: green;
+            padding: 5px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        a {
+            margin-top: 20px;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Resume Comparison ⚔️</h2>
+
+<div class="container">
+
+    <!-- Resume 1 -->
+    <div class="card {% if r1.score > r2.score %}winner{% endif %}">
+        
+        {% if r1.score > r2.score %}
+        <div class="badge">🏆 Best Resume</div>
+        {% endif %}
+
+        <h3>Resume 1</h3>
+        <p class="score">Score: {{ r1.score }}%</p>
+
+        <h4>Skills:</h4>
+        <ul>
+            {% for skill in r1.skills %}
+            <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+
+        <h4>Jobs:</h4>
+        <ul>
+            {% for job in r1.jobs %}
+            <li>{{ job }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Resume 2 -->
+    <div class="card {% if r2.score > r1.score %}winner{% endif %}">
+        
+        {% if r2.score > r1.score %}
+        <div class="badge">🏆 Best Resume</div>
+        {% endif %}
+
+        <h3>Resume 2</h3>
+        <p class="score">Score: {{ r2.score }}%</p>
+
+        <h4>Skills:</h4>
+        <ul>
+            {% for skill in r2.skills %}
+            <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+
+        <h4>Jobs:</h4>
+        <ul>
+            {% for job in r2.jobs %}
+            <li>{{ job }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+
+<br>
+<a href="/upload">⬅ Back</a>
+
+</body>
+</html>

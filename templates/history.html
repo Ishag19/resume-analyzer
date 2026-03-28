@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>History</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: hsl(0, 3%, 23%);
+            padding: 30px;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+        .back-btn {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .back-btn a {
+            background: linear-gradient(to right, #6c757d, #495057);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .heading{
+            text-align: center;
+            color: aliceblue;
+            font:bolder;
+       
+        }
+    </style>
+</head>
+<body>
+<div class="heading">
+<h2>YOUR RESUME HISTORY 📊 </h2>
+</div>
+{% for r in results %}
+<div class="box">
+    <p><b>Score:</b> {{ r.score }}%</p>
+    <p><b>Skills:</b> {{ r.skills }}</p>
+</div>
+{% endfor %}
+<div class="back-btn">
+    <a href="/dashboard">← Back</a>
+</div>
+
+</body>
+</html>

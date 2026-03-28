@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analyzer</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: linear-gradient(to right, #667eea, #764ba2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 420px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(to right, #007bff, #0056b3);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .download-btn {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            background: linear-gradient(to right, #28a745, #218838);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .back-btn {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .back-btn a {
+            background: linear-gradient(to right, #6c757d, #495057);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔥 RESUME ANALYZER -->
+<div class="card">
+
+    <h2>Resume Analyzer 🚀</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        <input type="file" name="resume" required>
+        <br><br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if result %}
+
+        <h4>Score: {{ result.score }}%</h4>
+
+        <h4>Skills:</h4>
+        <ul>
+        {% for s in result.skills %}
+            <li>{{ s }}</li>
+        {% endfor %}
+        </ul>
+
+        <h4>Jobs:</h4>
+        <ul>
+        {% for j in result.jobs %}
+            <li>{{ j }}</li>
+        {% endfor %}
+        </ul>
+
+        <h4>Suggestions:</h4>
+        <ul>
+        {% for s in result.suggestions %}
+            <li>{{ s }}</li>
+        {% endfor %}
+        </ul>
+
+        <!-- ✅ DOWNLOAD BUTTON -->
+        <a href="/download" class="download-btn">Download Report 📄</a>
+
+    {% endif %}
+
+</div>
+
+<!-- 🔥 COMPARE RESUMES -->
+<div class="card">
+
+    <h2>Compare Resumes ⚔️</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        <input type="file" name="resume1" required>
+        <br><br>
+        <input type="file" name="resume2" required>
+        <br><br>
+        <button type="submit">Compare</button>
+    </form>
+
+</div>
+
+<!-- 🔙 BACK BUTTON (CENTERED BELOW BOTH) -->
+<div class="back-btn">
+    <a href="/">← Back</a>
+</div>
+
+</body>
+</html>

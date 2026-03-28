@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: linear-gradient(to right, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        a {
+            display: block;
+            margin: 10px;
+            padding: 12px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            transform: scale(1.05);
+        }
+
+        .logout {
+            background: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Dashboard 🚀</h2>
+
+    <a href="/upload">Resume Analyzer</a>
+    <a href="/history">View History</a>
+    <a href="/logout" class="logout">Logout</a>
+</div>
+
+</body>
+</html>
